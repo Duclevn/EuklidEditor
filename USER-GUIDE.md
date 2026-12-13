@@ -24,7 +24,7 @@ New here? Read the next two sections (about five minutes), then use the rest as 
 
 - Run **Claude Code, Codex, opencode, Copilot CLI, Gemini CLI or Pi** in a real Terminal next to your files. Each one found on your computer is in the New Tab menu, one click away.
 - Give the agent the whole window with `Ctrl+Shift+M`, or keep it in a full-height column on the right.
-- **Claude Code is connected to the editor.** It opens its files in tabs, sees your selection, and shows every change it wants to make in a review window where you press **Accept** or **Reject**.
+- **Claude Code is connected to the editor.** It opens its files in tabs, can read selected text on request, and shows every change it wants to make in a review window where you press **Accept** or **Reject**.
 - **Insert File Reference** types `src/main.cpp:10-20` at the prompt of any agent: the file and the lines you selected.
 - **Add Note to Terminal** asks for one line of text and types `src/main.cpp:41-47 — why does this loop?` at the prompt: the lines you selected (the caret's line without a selection) and your note. Nothing is sent until you press Enter. It works from the editor; the Preview cannot tell which source lines a selection covers.
 - Euklid Editor has no AI of its own and never uploads your files. Your agent, your account, your choice.
@@ -82,7 +82,8 @@ The rest of this guide describes each part of Euklid Editor.
 
 - The **Explorer** (`Ctrl+B` to show or hide, `Ctrl+Shift+E` to focus) shows your workspace folder with file-type icons. Create, rename, move by drag and drop and delete files and folders there; deleting moves them to the Recycle Bin. A folder that is a symbolic link or junction is listed greyed out and is not opened, so a link never leads outside the workspace.
 - **Go to File** (`Ctrl+P`) matches your typing fuzzily against every file of the workspace. `name:line` jumps to a line, and `@` lists the symbols of the current file.
-- **Find in Files** (`Ctrl+Shift+F`) searches the workspace in the background and groups the results by file. It takes regular expressions, case and whole-word options, and **files to include** and **files to exclude** (glob patterns). Build folders such as `build`, `out`, `dist`, `bin`, `obj` and `target` are skipped unless you include them. Unsaved editors are searched as they are on screen.
+- **Find in Files** (`Ctrl+Shift+F`) searches the workspace in the background and groups the results by file. It takes regular expressions, case and whole-word options, and **files to include** and **files to exclude** (glob patterns). Build folders such as `build`, `out`, `dist`, `bin`, `obj` and `target` are skipped unless you include them. Unsaved editors and files reopened with a specific encoding are searched as displayed. In a narrow window, Search takes the editor area temporarily. Press `Esc` to return to the editor.
+- A replacement command can insert up to 16 MiB of UTF-8 text, including repeated regex captures. Replace All leaves the document unchanged if it exceeds the limit. Replace in Files skips each file that would exceed the remaining allowance and lists it in the results. Narrow the search and retry the skipped files.
 - **Replace in Files** (`Ctrl+Shift+H`) shows, on every result, the match struck through and what it becomes. Hover a result or a file and click the `x` (or press `Delete`) to leave it out. `AB` next to the Replace field turns on Preserve Case: `MERGE` becomes `COMBINE`, `Merge` becomes `Combine`; when a case-insensitive search finds words that differ only in case, a note offers it. It asks before it changes anything and skips files that changed since the search. Files that are not open are saved at once and that cannot be undone; each open file changes in its editor, stays unsaved and can be undone with `Ctrl+Z`.
 
 ## Editing
@@ -99,7 +100,7 @@ The rest of this guide describes each part of Euklid Editor.
 
 ## Find and Replace
 
-`Ctrl+F` opens the Find bar over the editor, `Ctrl+H` adds Replace. It finds as you type, shows the number of matches, and offers regular expressions, match case and whole word. The regular expressions use the same syntax as Find in Files, with `$1` (or `\1`) for a captured group in the replacement.
+`Ctrl+F` opens the Find bar over the editor, `Ctrl+H` adds Replace. It moves out of the way of the active match when space allows. It finds as you type, shows the number of matches, and offers regular expressions, match case and whole word. The regular expressions use the same syntax as Find in Files, with `$1` (or `\1`) for a captured group in the replacement.
 
 ## Preview
 
@@ -150,10 +151,10 @@ In every Terminal tab (Command Prompt, PowerShell, Git Bash) the command `euklid
 
 Run `claude` in a Terminal tab and Claude Code finds this window by itself (`/ide` in Claude Code shows "Euklid Editor"). From then on:
 
-- A file Claude Code opens appears in an editor tab, and the text you select in the editor is what Claude Code sees as your selection.
-- **A change Claude Code proposes opens in a review window** (Compare Files with **Accept** and **Reject**) instead of in the terminal. **Accept** applies it to the document as one undo step and saves the file; **Reject**, `Esc` or closing the window refuses it, and Claude Code is told so (the window can open while you type in the Terminal, so for its first half second `Esc` and closing do nothing, and Accept cannot be pressed). A document with unsaved changes is never overwritten: the change is refused and the status bar says why, so save or revert the document and ask again.
+- A file Claude Code opens appears in an editor tab. Connecting, switching tabs and selecting text no longer send file references automatically. Claude Code can still ask for the list of open tabs or the currently selected text. An empty selection returns no file path.
+- **A change Claude Code proposes opens in a review window** (Compare Files with **Accept** and **Reject**) instead of in the terminal. **Accept** becomes available once the comparison succeeds and the first half second has passed. It applies the change as one undo step and saves the file. You can always click **Reject**, even if the comparison fails. After the first half second, pressing `Esc` or closing the window also rejects the change. The editor refuses the proposal if the file has unsaved edits or has changed since the review opened. Check the file and ask for a fresh proposal.
 - Claude Code has permission modes (cycle them with `Shift+Tab`). In its **auto mode** it writes files without asking, so no review window opens; in the default mode every change is shown here first.
-- **Send Selection to Claude Code in Terminal** (Command Palette, or **Run**) sends the file and the selected lines as an @-mention.
+- **Send Selection to Claude Code in Terminal** (Command Palette, or **Run**) sends the file and the selected lines as an @-mention. When several clients are connected, choose one by connection number and time.
 - **Insert File Reference in Terminal** (Command Palette, or **Run**) types `src/main.cpp:10-20` (the file, relative to the folder, and the selected lines) at the Terminal's prompt without pressing Enter. It works with any agent or program that reads a path from its prompt, with or without the link. **Add Note to Terminal** (Command Palette, or **Run**) does the same with a note: it opens a one-line field, and **Enter** types `src/main.cpp:41-47 — your note` at the prompt (up to 500 characters, no line breaks). It has no default key; bind one in `keybindings.json` as `terminal.addNote`.
 - **Tools → Compare with Version Before Reload** shows what any agent changed when the editor reloaded a file (see the Tools menu).
 
@@ -161,7 +162,7 @@ The link works only on this computer: Euklid Editor listens on `127.0.0.1` while
 
 ## View only mode
 
-View only (`Ctrl+Alt+V`, or the **Read** button in the title bar) turns the window into a quiet reader: it shows just the file, as its Preview or as read-only text, with no Explorer, tabs, Terminal or menus. A file you double-click opens straight into the mode you used last. `Ctrl+=`, `Ctrl+-` and `Ctrl+0` zoom. Everything you were editing stays as it was, and **Edit** brings the full window back. The editing commands, including the Tools menu, are off while you read.
+View only (`Ctrl+Alt+V`, or the **Read** button in the title bar) turns the window into a quiet reader: it shows just the file, as its Preview or as read-only text, with no Explorer, tabs, Terminal or menus. Every new window starts in Edit. Files sent to an existing window use its current mode. `Ctrl+=`, `Ctrl+-` and `Ctrl+0` zoom. Everything you were editing stays as it was, and **Edit** brings the full window back. The editing commands, including the Tools menu, are off while you read.
 
 ## Tools menu
 
