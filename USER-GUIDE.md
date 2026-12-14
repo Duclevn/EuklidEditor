@@ -50,10 +50,10 @@ Ten steps for a first session. The keys are the defaults; the buttons are on scr
    > Create notes.md with a short summary, a table comparing three options and a Mermaid diagram of the steps.
 
    Claude Code shows the new file in a **review window**: read it, then press **Accept** and the file is saved. Other agents write the file themselves; open it from the Explorer.
-7. **Preview it.** `Ctrl+Shift+V`, or the eye button at the right end of the tab strip. The table is a table, the diagram is a diagram. Scroll the editor and the Preview follows.
+7. **Read it.** Open it from the Explorer: a Markdown file opens in **Reading view**, rendered in its tab, beside the Terminal. The table is a table, the diagram is a diagram. **Edit** in the title bar (`Ctrl+Alt+R`) shows the text; **Read** renders it again.
 8. **Export it as PDF.** **File → Export as PDF…**, or the PDF button in the Preview header. Choose a name; the file is written beside your Markdown file by default.
 9. **Search and edit at scale.** `Ctrl+Shift+F` searches the whole folder, `Ctrl+Shift+H` replaces across files (it asks first). `Ctrl+D` adds the next match as another cursor, so one typing edits them all.
-10. **Compare, then relax.** **Tools → Compare Files…** shows two files side by side with the differences tinted. `Ctrl+Alt+V` switches to **View only**, a quiet reader with nothing but the file.
+10. **Compare, then relax.** **Tools → Compare Files…** shows two files side by side with the differences tinted. `Ctrl+Alt+V` switches to **Reader Mode**, a quiet window with nothing but the file.
 
 Your work is kept when you close the window, so you can stop at any step and come back.
 
@@ -63,18 +63,18 @@ The rest of this guide describes each part of Euklid Editor.
 
 ## Getting started
 
-- **Open something.** `Ctrl+O` opens a file, `Ctrl+K Ctrl+O` opens a folder as your workspace, and `Ctrl+R` lists recent files and folders. You can also drag files onto the window, or use **Open with** in File Explorer (the installer and the Store version add it). Starting Euklid Editor with a folder (`EuklidEditor <folder>`), or handing a folder over that way to a running window, makes it the workspace, as **Open Folder** does; no document opens for it. Several paths open their files as tabs, and the last folder among them becomes the workspace. In View only a folder is ignored with a message. The Open, Save As and Open Folder windows start in the folder of the file you are editing, else your workspace folder, else where you last chose something.
+- **Open something.** `Ctrl+O` opens a file, `Ctrl+K Ctrl+O` opens a folder as your workspace, and `Ctrl+R` lists recent files and folders. You can also drag files onto the window, or use **Open with** in File Explorer (the installer and the Store version add it). Starting Euklid Editor with a folder (`EuklidEditor <folder>`), or handing a folder over that way to a running window, makes it the workspace, as **Open Folder** does; no document opens for it. Several paths open their files as tabs, and the last folder among them becomes the workspace. In Reader Mode a folder is ignored with a message. The Open, Save As and Open Folder windows start in the folder of the file you are editing, else your workspace folder, else where you last chose something.
 - **Start typing.** With no document open the start page offers Open File and Open Folder, your recent items and the main keys. Typing on it starts a new file.
 - **Find any command.** `Ctrl+Shift+P` opens the Command Palette: every command, the ones you used recently first. `Ctrl+P` goes to a file in the workspace, `Ctrl+G` to a line, `Ctrl+Shift+O` to a symbol in the current file.
 - **Your work is safe.** Unsaved edits and open tabs are kept when you close the window and come back at the next start (hot exit; you can turn it off in Settings). Saves keep the file's encoding and line endings and never leave half a file. If another program changes a file you have open, Euklid Editor reloads it when you have no edits, or asks what to do when you do.
 
 ## The window
 
-- **Title bar:** the menus, the command center, the **Read** / **Edit** button for View only mode, and the window buttons.
+- **Title bar:** the menus, the command center, the **Read** / **Edit** button of the active tab (see [Reading view](#reading-view)), and the window buttons.
 - **Activity rail** (left edge): the Explorer, Find in Files, the Terminal and Settings.
 - **Editor:** tabs with a dot on unsaved files. `Ctrl+\` splits the editor into two groups that can show the same file or different ones; **View → Editor Layout** chooses one or two columns. `Ctrl+K Ctrl+P` lists every open file, and `Ctrl+K Ctrl+Shift+T` reopens the last closed one.
-- **Preview** (right of the editor, `Ctrl+Shift+V` or the eye button in the tab strip) and **Terminal** (below, or in a column on the right; `Ctrl+Shift+T` or `` Ctrl+` ``) open only when you ask for them. Euklid Editor stays small until you do.
-- **Status bar:** the caret position, indentation, encoding, line endings and language; each one is clickable and offers to change it.
+- **Preview** (in a reading tab, or beside the text with **Preview to the Side**: `Ctrl+Shift+V` or the panel button in the tab strip) and **Terminal** (below, or in a column on the right; `Ctrl+Shift+T` or `` Ctrl+` ``) open only when you ask for them. Euklid Editor stays small until you do.
+- **Status bar:** the caret position (**Reading** in a reading tab), indentation, encoding, line endings and language; each one is clickable and offers to change it.
 - In a narrow window the side panels step aside: the one you asked for last stays.
 - `F6` and `Shift+F6` move the keyboard focus between the panes; `Ctrl+1`, `Ctrl+2` and `Ctrl+3` jump to the editor, the Preview and the Terminal.
 
@@ -104,7 +104,7 @@ The rest of this guide describes each part of Euklid Editor.
 
 ## Preview
 
-The Preview shows the active file next to the editor and follows your edits. It works offline, and its pages cannot reach the network, not even for images.
+The Preview shows the active file rendered: in its tab ([Reading view](#reading-view)), or next to the text with **Preview to the Side**, where it follows your edits. It works offline, and its pages cannot reach the network, not even for images.
 
 | File | Preview |
 |---|---|
@@ -123,7 +123,7 @@ Hold `Ctrl` and turn the mouse wheel over a Markdown, CSV or diagram Preview to 
 
 **File → Export as PDF…** (`file.exportPdf`, no default key; you can give it one in `keybindings.json`) and the small download button in the Preview header save the Markdown document you are editing as a PDF file.
 
-- It is available for Markdown documents only, also in View only mode. The text is taken as it is on screen, unsaved edits included.
+- It is available for Markdown documents only, also in a reading tab and in Reader Mode. The text is taken as it is on screen, unsaved edits included.
 - The pages are A4 with 18 mm margins, black on white whatever theme the editor uses, with page numbers in the footer. Long lines of code wrap instead of being cut. Web (`https`) links in the document stay clickable; links to a heading of the same document do not.
 - You choose the name and folder; the suggestion is `<name>.pdf` beside the Markdown file. The file is written under a temporary name and renamed at the end, so a cancelled or failed export never leaves half a file or damages an existing PDF, and the Markdown file itself is never replaced.
 - Pictures from the document's folder are included. Plain Markdown is exported by Euklid Editor itself; a document with diagrams or math is drawn by the browser component of Windows for the export.
@@ -160,9 +160,19 @@ Run `claude` in a Terminal tab and Claude Code finds this window by itself (`/id
 
 The link works only on this computer: Euklid Editor listens on `127.0.0.1` while a Terminal shell runs, with a secret token in a file in `.claude\ide` in your user profile that only you can read, and it stops with the last shell. It adds no network traffic. To turn it off, clear **Settings → Shell → Claude Code**; it applies to Terminal tabs started afterwards. Claude Code's connection to the editor is not documented by Anthropic and may change between versions.
 
-## View only mode
+## Reading view
 
-View only (`Ctrl+Alt+V`, or the **Read** button in the title bar) turns the window into a quiet reader: it shows just the file, as its Preview or as read-only text, with no Explorer, tabs, Terminal or menus. Every new window starts in Edit. Files sent to an existing window use its current mode. `Ctrl+=`, `Ctrl+-` and `Ctrl+0` zoom. Everything you were editing stays as it was, and **Edit** brings the full window back. The editing commands, including the Tools menu, are off while you read.
+A file that has a Preview (Markdown, PDF, images, CSV and TSV, diagrams, HTML, OpenAPI) opens in **Reading view**: its tab shows the rendered document instead of the text, with a book on the tab and **Reading** in the status bar. The Explorer, the Terminal and your other tabs stay where they are, so the document reads next to the Terminal without a third column of text.
+
+- **Edit** in the title bar, `Ctrl+Alt+R` or **View → Reading View** shows the tab's text; **Read** renders it again. Each tab keeps its own view, also when you switch tabs, save, or the file changes on disk, and after a restart.
+- New files (`Ctrl+N`) and files that have no Preview open as text; their **Read** button is off.
+- A place in the text shows the text: `Ctrl+F` (a PDF keeps its own Find), Go to Line, a search result, a file opened at a line (`euklid notes.md:42`, a Terminal link with a line) and a double-click in the Preview, which jumps to that line.
+- **Preview to the Side** (`Ctrl+Shift+V`) shows the Preview beside the text instead, for writing with the result in view. A reading tab never shows both.
+- To open files as text, clear **Settings → General → Opening files**.
+
+## Reader Mode
+
+Reader Mode (`Ctrl+Alt+V`, **View → Reader Mode**) turns the whole window into a quiet reader: it shows just the file, as its Preview or as read-only text, with no Explorer, tabs, Terminal or menus. Every new window starts in the editing window. Files sent to an existing window use its current mode. `Ctrl+=`, `Ctrl+-` and `Ctrl+0` zoom. Everything you were editing stays as it was, and **Edit** in the title bar brings the full window back. The editing commands, including the Tools menu, are off in Reader Mode.
 
 ## Tools menu
 
@@ -177,7 +187,7 @@ If any selection cannot be converted (invalid Base64, a broken `%` sequence, or 
 
 ## Settings and keyboard shortcuts
 
-- **Settings** (`Ctrl+,`, or the gear on the activity rail) has four pages: General (the Default, Dark and Light themes, Preview scroll sync, hot exit), Editor (font, tab width, spaces or tabs, wrap, rulers, auto-closing brackets), Terminal (font, color scheme, cursor, scrollback) and Shell (default profile, start folder, keys, paste guard, the Claude Code link). **Reset Settings** in the Command Palette puts everything back, with an option to reset your keyboard shortcuts too.
+- **Settings** (`Ctrl+,`, or the gear on the activity rail) has four pages: General (the Default, Dark and Light themes, opening files in Reading view, Preview scroll sync, hot exit), Editor (font, tab width, spaces or tabs, wrap, rulers, auto-closing brackets), Terminal (font, color scheme, cursor, scrollback) and Shell (default profile, start folder, keys, paste guard, the Claude Code link). **Reset Settings** in the Command Palette puts everything back, with an option to reset your keyboard shortcuts too.
 - **Keyboard Shortcuts** (`Ctrl+K Ctrl+S`) lists every key. To change one, choose **File → Edit Keyboard Shortcuts (JSON)**: it opens `keybindings.json`, created with every command and its key as comments. Add entries in the format of VS Code:
 
   ```json
@@ -228,9 +238,10 @@ The default keys. The command ID is what you use in `keybindings.json`.
 | Next bookmark | `edit.nextBookmark` | `F2` |
 | Previous bookmark | `edit.previousBookmark` | `Shift+F2` |
 | Toggle Explorer | `view.toggleExplorer` | `Ctrl+B` |
-| Toggle Preview | `view.togglePreview` | `Ctrl+Shift+V` |
+| Reading view of the tab | `view.toggleReading` | `Ctrl+Alt+R` |
+| Preview to the side | `view.togglePreview` | `Ctrl+Shift+V` |
 | Toggle Terminal | `view.toggleTerminal` | `Ctrl+Shift+T`, `` Ctrl+` `` |
-| View only mode | `view.toggleViewOnly` | `Ctrl+Alt+V` |
+| Reader Mode | `view.toggleViewOnly` | `Ctrl+Alt+V` |
 | Focus editor | `view.focusEditor` | `Ctrl+1` |
 | Focus Preview | `view.focusPreview` | `Ctrl+2` |
 | Focus Terminal | `view.focusTerminal` | `Ctrl+3` |

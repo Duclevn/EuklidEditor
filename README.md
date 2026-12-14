@@ -33,7 +33,8 @@ Requirements: Windows 10 (1809 or later) or Windows 11, x64. Preview and Termina
 - **Editor:** fast Scintilla editing, syntax highlighting, brace matching, highlight of the selected word, word wrap, zoom, multi-cursor and a split editor. Saves keep your encoding and line endings (UTF-8/16/32 with BOM detection), never write half a file, and notice when another program changed the file.
 - **Hot exit:** closing Euklid Editor keeps unsaved edits and open tabs for the next start. You can turn it off in Settings.
 - **Preview:** Markdown (tables, code highlighting, Mermaid, PlantUML, KaTeX math), YAML, OpenAPI/Swagger, CSV, PDF and images. Everything renders offline, with network access blocked. JSON and XML files have no Preview (an OpenAPI document in JSON does). PDF, images, CSV and Markdown without diagrams or math are drawn by Euklid Editor itself, so they open without the browser engine and use much less memory.
-- **View only mode** (`Ctrl+Alt+V`, or the **Read** / **Edit** button in the title bar): the window shows just the file, as its Preview or as read-only text, with nothing else around it. New windows always open in Edit. Click **Read** to switch the current window to the reading view.
+- **Reading view:** a Markdown file, PDF, image, CSV table, diagram or HTML page opens rendered in its own tab, next to the Terminal, with no third column of text. **Edit** in the title bar (`Ctrl+Alt+R`) shows the text, **Read** renders it again; each tab keeps its own view. New files open as text, and **Preview to the Side** (`Ctrl+Shift+V`) still shows the text and its Preview side by side.
+- **Reader Mode** (`Ctrl+Alt+V`): the whole window shows just the file, as its Preview or as read-only text, with nothing else around it. New windows always open in the editing window.
 - **Terminal:** integrated PowerShell, Command Prompt, Git Bash and WSL in up to ten tabs, below the editor or in a full-height column on the right, maximized with `Ctrl+Shift+M`, a local link that lets Claude Code started in it open files and show its changes in a review window (Accept or Reject), with your own profiles in a JSON file, copy and paste as in Windows Terminal, `Ctrl+click` on file paths and links in the output, Find, full key events for programs that ask for them, a dot and a taskbar flash when a background tab rings the bell, progress on the tab and the taskbar button, a question before a multi-line paste into a shell that cannot tell pasted text from typing, and dropped files typed as paths. An optional setting marks each PowerShell command with a bar showing whether it succeeded (`Ctrl+Up` and `Ctrl+Down` jump between commands). Euklid Editor asks before closing over a running command. While a Windows screen reader runs it turns on xterm's screen reader mode, and its cursor stops blinking when Windows animations are off.
 - **Workspace:** folder Explorer with file-type icons, drag and drop, delete to the Recycle Bin, Go to File (`Ctrl+P`) with fuzzy search, and Find in Files (`Ctrl+Shift+F`) with results grouped by file, files to include and exclude, and Replace in Files (`Ctrl+Shift+H`), which confirms first and skips files changed since the search.
 - **Start page and Open Recent:** with no document open, the editor shows Open File and Open Folder, your recent files and folders, and the main keys; just start typing for a new file. File → Open Recent (`Ctrl+R`) keeps the last 10 files and folders.
@@ -48,7 +49,7 @@ Requirements: Windows 10 (1809 or later) or Windows 11, x64. Preview and Termina
 |---|---|
 | ![Editing tools beside the Markdown Preview](screenshots/3-editor-tools-default.png) | ![OpenAPI Preview](screenshots/5-openapi-default.png) |
 | ![PlantUML sequence diagram](screenshots/7-plantuml-default.png) | ![KaTeX math](screenshots/8-katex-default.png) |
-| ![View only mode](screenshots/2-view-only-default.png) | ![PDF Preview in View only mode](screenshots/6-pdf-default.png) |
+| ![Reader Mode](screenshots/2-view-only-default.png) | ![PDF Preview in Reader Mode](screenshots/6-pdf-default.png) |
 | ![Compare Files with the differences tinted](screenshots/9-compare-default.png) | |
 
 ## Open with
@@ -87,12 +88,13 @@ Files opened while Euklid Editor is running, or several selected at once, open a
 | Go to Symbol in the file (or type `@` in Go to File) | `Ctrl+Shift+O` |
 | Find / Replace | `Ctrl+F` / `Ctrl+H` |
 | Find in Files / Replace in Files | `Ctrl+Shift+F` / `Ctrl+Shift+H` |
-| Toggle Explorer / Terminal / Preview | `Ctrl+B` / `Ctrl+Shift+T` (or ``Ctrl+` ``) / `Ctrl+Shift+V` |
+| Toggle Explorer / Terminal / Preview to the Side | `Ctrl+B` / `Ctrl+Shift+T` (or ``Ctrl+` ``) / `Ctrl+Shift+V` |
+| Read / Edit the tab | `Ctrl+Alt+R` |
 | Split editor | `Ctrl+\` |
 | Run Active File / Run Selection / Open in Terminal | `F5` / `F9` / `Ctrl+Alt+T` |
 | New / close Terminal tab | ``Ctrl+Shift+` `` / `Ctrl+Shift+W` |
 | Next / previous Terminal tab (while the Terminal has focus) | `Ctrl+Tab` / `Ctrl+Shift+Tab` (or `Ctrl+PgDn` / `Ctrl+PgUp`) |
-| View only / Edit mode | `Ctrl+Alt+V` |
+| Reader Mode | `Ctrl+Alt+V` |
 | Word Wrap | `Alt+Z` |
 | Zoom in / out / reset | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` |
 | Next / previous editor | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
