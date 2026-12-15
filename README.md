@@ -16,14 +16,14 @@ A modern take on the classic Notepad++ workflow, without Electron. Free for ever
 - **A home for your AI coding agent.** Run Claude Code, Codex or another agent beside your files. Euklid Editor has no AI of its own.
 - **Private.** No telemetry, no account. Your files and settings stay on your computer.
 
-## What's new in 1.0.5
+## What's new in 1.1.1
 
-- **Add to Agent** — Right-click an Explorer file or folder, an editor tab, or selected text in the editor or Markdown Preview.
-- In Claude Code or Codex, `Ctrl+G` opens your prompt in an editor tab. Save and close it to return to the agent.
-- From the editor, use `F8` and `Shift+F8` to step through `file:line` problems in the last command's output.
-- **Open Folder…** offers to switch idle Terminal tabs to the new folder.
-- When a command writes a file such as a PDF and prints its path, the Terminal offers **Open in Preview**.
-- After a file reloads, marks beside the text show added, changed and deleted lines until you save.
+- Replace and Replace All stay in place when the match count appears. Maximizing the Terminal keeps Replace All limited to your selection.
+- Tab close buttons appear without moving nearby tabs. Switching between menus on Windows is smoother.
+- Explorer follows the active file across split editors. Collapse or expand the workspace folder below the Explorer heading.
+- Return from a maximized Terminal to the same place in a Markdown document, PDF, image or CSV table.
+
+[See all changes in 1.1.1](release-notes/v1.1.1.md) · [Read mode and the new window layout in 1.1.0](release-notes/v1.1.0.md) · [Terminal and agent shortcuts in 1.0.5](release-notes/v1.0.5.md)
 
 ## Download
 
