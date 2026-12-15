@@ -10,8 +10,8 @@ Press `Ctrl+F` to search the guide, or jump to [Terminal](#terminal) or [Working
 2. Press `Ctrl+N` to start a new file.
 3. Type `# My notes`, press `Enter` twice and add a few lines.
 4. Press `Ctrl+S` and save the file as `notes.md` in your folder.
-5. Click **Read** in the title bar to see your heading. Click **Edit** to return to the text.
-6. Press `Ctrl+Shift+V` to keep the Preview beside your text as you type.
+5. Click the file’s tab with **Read mode** on to see your heading. Turn the switch off to edit.
+6. Press `Ctrl+Shift+B` to keep the Preview beside your text as you type.
 7. Choose **File → Export as PDF…** to save a copy you can share.
 8. Press `Ctrl+Shift+T` to open the Terminal. Press `Ctrl+1` to return to the editor.
 
@@ -42,24 +42,23 @@ Press `Ctrl+F` to search the guide, or jump to [Terminal](#terminal) or [Working
 - Press `Ctrl+Shift+H` to replace across files. Review the changes and press `Delete` on a result to leave it out.
 - Check the list before you confirm. You can undo changes in open files. Changes to closed files are saved immediately and cannot be undone.
 
-## Preview
+## Read mode
 
-- Choose **View → Preview to the Side** (`Ctrl+Shift+V`) to see the result as you edit. Double-click in a Markdown Preview to jump to the source line.
-- Markdown Preview shows tables, task lists, code, Mermaid and PlantUML diagrams, and math. Hold `Ctrl` and scroll over the Preview to zoom.
-- You can also preview PDFs, images, CSV and TSV tables, HTML pages, diagrams and OpenAPI documents. HTML scripts stay off.
-- **File → Export as PDF…** saves your Markdown as a PDF, including unsaved edits.
+**Read mode** starts on. Use the title bar switch or `Ctrl+Alt+R` to change it for the whole window. Tabs with a Preview show the rendered document. New files and code stay editable.
 
-## Reading view
+Find, Go to Line and links to a line show the text in that tab temporarily. Click **Back to reading** or click the tab again to return. Switching away and back also works. In PDFs, `Ctrl+F` searches the pages.
 
-Files with a Preview open in Reading view by default. You see the formatted document in its own tab, with room for the Terminal beside it.
+## Live preview
 
-- Click **Edit** to see the text or **Read** to see the result. `Ctrl+Alt+R` switches between them. Each tab remembers your choice.
-- New files open as text. To start in text for all files, clear **Open files that have a Preview in Reading view** in **Settings → General**.
-- Find and Go to Line show the text. In a PDF, `Ctrl+F` searches the pages.
+Click **Live preview** above the text or press `Ctrl+Shift+B` to see the result beside your edits. Opening Live Preview turns off Read mode. For an unsaved Markdown draft, first choose **Markdown** in the status bar. Each tab remembers its own Live Preview. Close it with **×** in the Preview header. Turning Read mode on closes all Live Previews.
 
-## Reader Mode
+Double-click a Markdown Preview to jump to the source line. Hold `Ctrl` and scroll over the Preview to zoom. **File → Export as PDF…** includes unsaved Markdown edits.
 
-Choose **View → Reader Mode** (`Ctrl+Alt+V`) to fill the window with the Preview or read-only text. Press the same keys again or click **Edit** to bring back the tabs, Explorer and Terminal.
+Preview supports Markdown with diagrams and math, PDFs, images, CSV and TSV tables, HTML pages with scripts off, diagrams and OpenAPI documents.
+
+## Document Only
+
+Press `F11` or `Ctrl+Alt+V` to fill the window with the Preview or read-only text. Press the same keys again or click **Back to Workspace** to restore the tabs, Explorer and Terminal.
 
 ## Terminal
 
@@ -69,7 +68,7 @@ Choose **View → Reader Mode** (`Ctrl+Alt+V`) to fill the window with the Previ
 - From the editor, press `F5` to run a supported file or `F9` to run selected text. Use `Ctrl+Alt+T` to open a Terminal in the file's folder.
 - Use `Ctrl+click` on a file path or web link in the output. Web links open in your browser after you confirm.
 - Press `Ctrl+1` to focus the editor first, since the shell keeps `F8`. Use `F8` and `Shift+F8` to step through problems like `main.cpp:42` in the last command's output.
-- If a command writes a file such as `report.pdf` or `notes.md` and prints its path, choose **Open in Preview** to read it in a tab.
+- If a command writes a file such as `report.pdf` or `notes.md` and prints its path, choose **Open in Preview** to see the result in Read mode or beside the text in Live Preview.
 - After **File → Open Folder…**, choose **Change Folder** to switch idle tabs to that folder with `cd`. Only tabs at an empty prompt move. **Do this every time** remembers your choice.
 
 ## Working with AI agents
@@ -131,10 +130,11 @@ These are the defaults. For a two-part shortcut such as `Ctrl+K, Ctrl+O`, press 
 | Select all occurrences | `edit.selectAllOccurrences` | `Ctrl+Shift+L`, `Alt+F3` |
 | Format document | `edit.formatDocument` | `Shift+Alt+F` |
 | Toggle Explorer | `view.toggleExplorer` | `Ctrl+B` |
-| Reading View | `view.toggleReading` | `Ctrl+Alt+R` |
-| Preview to the Side | `view.togglePreview` | `Ctrl+Shift+V` |
+| Read Mode | `view.toggleReading` | `Ctrl+Alt+R` |
+| Live Preview | `view.togglePreview` | `Ctrl+Shift+B` |
+| Document Only | `view.toggleViewOnly` | `Ctrl+Alt+V`, `F11` |
+| Back to Reading | `view.backToReading` | Unassigned |
 | Toggle Terminal | `view.toggleTerminal` | `Ctrl+Shift+T`, `` Ctrl+` `` |
-| Reader Mode | `view.toggleViewOnly` | `Ctrl+Alt+V` |
 | Focus editor | `view.focusEditor` | `Ctrl+1` |
 | Focus Preview | `view.focusPreview` | `Ctrl+2` |
 | Focus Terminal | `view.focusTerminal` | `Ctrl+3` |
@@ -159,7 +159,7 @@ Euklid Editor collects no telemetry. Your settings and unsaved edits stay on you
 
 ## Troubleshooting
 
-- **Can't type in a document?** Click **Edit** in the title bar to leave Reading view or Reader Mode.
+- **Can't type in a document?** Click **Back to Workspace** if you’re in Document Only, then turn off **Read mode**.
 - **Terminal, diagrams or math missing?** Install the Microsoft Edge WebView2 Runtime.
 - **Agent missing from New Tab?** Reopen the menu after installing the agent. If it's still missing, check that its command runs in a new Terminal tab.
 - **`Ctrl+G` opens a different editor?** Check whether your shell already specifies an editor. The Terminal uses `euklid-wait` by default and respects your choice.
